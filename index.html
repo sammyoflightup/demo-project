@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Natural Product Store</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body { scroll-behavior: smooth; }
+    .modal { background-color: rgba(0, 0, 0, 0.6); }
+  </style>
+</head>
+<body class="bg-white text-gray-800 font-sans">
+
+  <!-- NAVBAR -->
+  <header class="flex items-center justify-between px-6 py-4 bg-green-200 shadow">
+    <div class="text-2xl font-bold text-green-800">🌿 Your Logo</div>
+    <nav>
+      <a href="#products" class="text-green-700 font-semibold hover:underline">Order</a>
+    </nav>
+  </header>
+
+  <!-- HERO IMAGE -->
+  <section class="w-full h-[300px] md:h-[400px] bg-center bg-cover" style="background-image: url('https://via.placeholder.com/1200x400');">
+    <!-- Replace above URL with your own image -->
+  </section>
+
+  <!-- HERO TEXT -->
+  <section class="text-center py-10 bg-green-100">
+    <h1 class="text-4xl font-bold mb-3">Natural Products That Work</h1>
+    <p class="text-lg mb-4 text-gray-700">Pure. Organic. Effective.</p>
+    <a href="#products" class="inline-block bg-green-600 text-white px-6 py-2 rounded hover:bg-green-700">Shop Now</a>
+  </section>
+
+  <!-- WHY CHOOSE US -->
+  <section class="py-10 px-6 bg-white max-w-3xl mx-auto text-center">
+    <h2 class="text-2xl font-semibold mb-3 text-green-800">Why Choose Us?</h2>
+    <p class="text-gray-600 text-base">We offer carefully formulated natural products that support your well-being. No harsh chemicals. No empty promises. Just real results you can trust.</p>
+  </section>
+
+  <!-- PRODUCT SECTION HEADING -->
+  <section id="products" class="px-4 py-10 max-w-6xl mx-auto">
+    <h2 class="text-2xl font-semibold text-center mb-6 text-green-800">Our Products</h2>
+    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
+      <!-- Product Cards (dummy data) -->
+      <div class="border rounded-lg p-4 shadow hover:shadow-md transition">
+        <img src="https://via.placeholder.com/300x200" alt="Product 1" class="w-full h-48 object-cover mb-4 rounded" />
+        <h3 class="text-lg font-semibold mb-2">Product 1</h3>
+        <p class="text-green-700 font-bold mb-2">$20</p>
+        <button onclick="addToCart('Product 1', 20)" class="bg-green-600 text-white px-4 py-2 rounded hover:bg-green-700 w-full">Add to Cart</button>
+      </div>
+      <div class="border rounded-lg p-4 shadow hover:shadow-md transition">
+        <img src="https://via.placeholder.com/300x200" alt="Product 2" class="w-full h-48 object-cover mb-4 rounded" />
+        <h3 class="text-lg font-semibold mb-2">Product 2</h3>
+        <p class="text-green-700 font-bold mb-2">$30</p>
+        <button onclick="addToCart('Product 2', 30)" class="bg-green-600 text-white px-4 py-2 rounded hover:bg-green-700 w-full">Add to Cart</button>
+      </div>
+      <div class="border rounded-lg p-4 shadow hover:shadow-md transition">
+        <img src="https://via.placeholder.com/300x200" alt="Product 3" class="w-full h-48 object-cover mb-4 rounded" />
+        <h3 class="text-lg font-semibold mb-2">Product 3</h3>
+        <p class="text-green-700 font-bold mb-2">$25</p>
+        <button onclick="addToCart('Product 3', 25)" class="bg-green-600 text-white px-4 py-2 rounded hover:bg-green-700 w-full">Add to Cart</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Floating Cart Button -->
+  <button onclick="openCart()" class="fixed bottom-6 right-6 bg-green-600 text-white px-5 py-3 rounded-full shadow-lg hover:bg-green-700 z-40">
+    View Cart 🛒
+  </button>
+
+  <!-- Cart Modal -->
+  <div id="cartModal" class="fixed inset-0 hidden modal z-50 flex items-center justify-center">
+    <div class="bg-white w-full max-w-lg p-6 rounded-lg shadow-lg">
+      <div class="flex justify-between items-center mb-4">
+        <h3 class="text-xl font-semibold">Your Cart</h3>
+        <button onclick="closeCart()" class="text-red-500 font-bold text-xl">&times;</button>
+      </div>
+      <div id="cartItems" class="space-y-4 max-h-64 overflow-y-auto"></div>
+      <div class="mt-4 text-right font-bold text-lg">Total: $<span id="cartTotal">0</span></div>
+      <div class="mt-6 flex justify-between">
+        <button onclick="clearCart()" class="text-red-600 underline">Cancel All</button>
+        <a id="checkoutBtn" href="#" target="_blank" class="bg-green-600 text-white px-4 py-2 rounded hover:bg-green-700">Checkout on WhatsApp</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- JS -->
+  <script>
+    let cart = [];
+
+    function addToCart(name, price) {
+      const existing = cart.find(item => item.name === name);
+      if (existing) {
+        existing.qty++;
+      } else {
+        cart.push({ name, price, qty: 1 });
+      }
+      alert(`${name} added to cart`);
+    }
+
+    function openCart() {
+      updateCartDisplay();
+      document.getElementById('cartModal').classList.remove('hidden');
+    }
+
+    function closeCart() {
+      document.getElementById('cartModal').classList.add('hidden');
+    }
+
+    function updateCartDisplay() {
+      const cartItems = document.getElementById('cartItems');
+      const cartTotal = document.getElementById('cartTotal');
+      const checkoutBtn = document.getElementById('checkoutBtn');
+
+      cartItems.innerHTML = '';
+      let total = 0;
+      cart.forEach((item, index) => {
+        const itemTotal = item.price * item.qty;
+        total += itemTotal;
+
+        const el = document.createElement('div');
+        el.classList.add('border-b', 'pb-2');
+        el.innerHTML = `
+          <div class="flex justify-between">
+            <div>
+              <p class="font-semibold">${item.name}</p>
+              <p class="text-sm text-gray-500">Qty: ${item.qty} × $${item.price}</p>
+            </div>
+            <div class="text-right">
+              <p>$${itemTotal}</p>
+              <button onclick="removeItem(${index})" class="text-red-500 text-sm">Remove</button>
+            </div>
+          </div>`;
+        cartItems.appendChild(el);
+      });
+
+      cartTotal.textContent = total;
+
+      const message = cart.map(item => `- ${item.name} x${item.qty}`).join('%0A');
+      checkoutBtn.href = `https://wa.me/23409034401340?text=Hi! I want to order:%0A${message}%0ATotal: $${total}`;
+    }
+
+    function removeItem(index) {
+      cart.splice(index, 1);
+      updateCartDisplay();
+    }
+
+    function clearCart() {
+      cart = [];
+      updateCartDisplay();
+    }
+  </script>
+
+</body>
+</html>
